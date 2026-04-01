@@ -1,0 +1,16 @@
+{
+  "name": "house-of-edtech",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "install:all": "npm install && npm install --prefix Backend && npm install --prefix Frontend",
+    "dev": "concurrently -n \"BACKEND,FRONTEND\" -c \"green,blue\" \"npm run dev --prefix Backend\" \"npm run dev --prefix Frontend\""
+  },
+  "author": "Sohit Mishra <7836020160s@gmail.com> (https://github.com/sohit-mishra)",
+  "license": "ISC",
+  "dependencies": {
+    "concurrently": "^9.2.1",
+    "framer-motion": "^12.38.0"
+  }
+}
