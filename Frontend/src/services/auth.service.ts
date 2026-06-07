@@ -1,13 +1,15 @@
 import { apiClient } from "@/api/api"
 import {
   ForgotPasswordResponse,
+  GetAllChatsResponse,
+  GetChatByIdResponse,
   LoginPayload,
   LoginResponse,
   RegisterPayload,
   RegisterResponse,
   ResetPasswordPayload,
   ResetPasswordResponse,
-  ProfileResponse,
+  UploadResponse,
 } from "@/types/auth.types"
 
 export const forgotPassword = async (
@@ -47,9 +49,35 @@ export const register = async (
 }
 
 
-export const getProfile = async (): Promise<ProfileResponse> => {
-  return apiClient("/auth/profile", {
+export const uploadFile = async (formData: FormData): Promise<UploadResponse> => {
+  return apiClient("/upload/file", {
+    method: "POST",
+    body: formData,
+    withAuth: true,
+  });
+};
+
+
+export const createChat = async (formData: FormData): Promise<UploadResponse> => {
+  return apiClient("/chat/", {
+    method: "POST",
+    body: formData,
+    withAuth: true,
+  });
+};
+
+export const getAllChat = async (): Promise<GetAllChatsResponse> => {
+  return apiClient("/chat", {
     method: "GET",
     withAuth: true,
-  })
-}
+  });
+};
+
+export const getChatById = async (
+  id: string
+): Promise<GetChatByIdResponse> => {
+  return apiClient(`/chat/${id}`, {
+    method: "GET",
+    withAuth: true,
+  });
+};

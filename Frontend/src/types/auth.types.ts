@@ -39,3 +39,24 @@ export interface ProfileResponse {
   id: string
   email: string
 }
+
+export type UploadResponse = {
+  fileUrl?: string;
+  url?: string;
+  extractedText?: string;
+};
+
+export type GetAllChatsResponse = {
+success: boolean;
+}
+
+export type GetChatByIdResponse = {
+  success: boolean;
+}
+
+
+export type ChatResponse = {
+  success: boolean;
+  message?: string;
+  data?: unknown;
+};
